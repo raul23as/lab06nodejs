@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Social Media</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0e1a; font-family: 'Courier New', monospace; color: #e0e6ff; min-height: 100vh; display: flex; flex-direction: column; }
+    .nav { background: #0d1224; border-bottom: 1px solid #1e3a5f; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-size: 22px; font-weight: 700; color: #00d4ff; letter-spacing: 4px; text-transform: uppercase; }
+    .nav-logo span { color: #7c3aed; }
+    .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 24px; text-align: center; }
+    .hero-tag { font-size: 11px; color: #00d4ff; letter-spacing: 3px; margin-bottom: 20px; }
+    .hero-tag::before { content: '[ '; } .hero-tag::after { content: ' ]'; }
+    .hero-title { font-size: 48px; font-weight: 700; color: #e0e6ff; margin-bottom: 16px; line-height: 1.1; }
+    .hero-title span { color: #00d4ff; }
+    .hero-sub { font-size: 14px; color: #6b7db3; margin-bottom: 40px; font-family: sans-serif; max-width: 400px; line-height: 1.7; }
+    .hero-btn { background: #00d4ff; color: #0a0e1a; border: none; padding: 14px 36px; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: 2px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .hero-btn:hover { background: #00b8d9; }
+    .status-bar { background: #0d1224; border-top: 1px solid #1e3a5f; padding: 8px 32px; display: flex; gap: 24px; }
+    .status-item { font-size: 10px; color: #6b7db3; letter-spacing: 1px; }
+    .status-item span { color: #00d4ff; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #00ff88; display: inline-block; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-logo">Social<span>_</span>Media</div>
+  </div>
+  <div class="hero">
+    <div class="hero-tag">v1.0.0 // sistema activo</div>
+    <div class="hero-title">Bienvenido a<br><span>Social_Media</span></div>
+    <div class="hero-sub">Plataforma de publicaciones conectada a MongoDB. Crea, edita y elimina posts en tiempo real.</div>
+    <a href="/posts" class=

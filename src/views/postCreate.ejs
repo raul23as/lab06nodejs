@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo Post</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0e1a; font-family: 'Courier New', monospace; color: #e0e6ff; min-height: 100vh; display: flex; flex-direction: column; }
+    .nav { background: #0d1224; border-bottom: 1px solid #1e3a5f; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-size: 20px; font-weight: 700; color: #00d4ff; letter-spacing: 4px; text-decoration: none; }
+    .nav-logo span { color: #7c3aed; }
+    .page { flex: 1; padding: 32px; display: flex; justify-content: center; }
+    .form-card { background: #0d1224; border: 1px solid #1e3a5f; border-radius: 8px; padding: 32px; width: 100%; max-width: 600px; }
+    .form-title { font-size: 12px; color: #00d4ff; letter-spacing: 2px; margin-bottom: 24px; }
+    .form-title::before { content: '> '; color: #7c3aed; }
+    .error { background: #ff3b5511; border: 1px solid #ff3b5544; color: #ff3b55; padding: 10px 16px; border-radius: 4px; font-size: 12px; margin-bottom: 20px; font-family: sans-serif; }
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: 10px; color: #6b7db3; letter-spacing: 2px; margin-bottom: 8px; }
+    .field input, .field select, .field textarea { width: 100%; background: #0a0e1a; border: 1px solid #1e3a5f; color: #e0e6ff; padding: 10px 14px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 13px; outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #00d4ff; }
+    .field textarea { resize: vertical; min-height: 100px; }
+    .field select option { background: #0d1224; }
+    .field .hint { font-size: 10px; color: #1e3a5f; margin-top: 4px; font-family: sans-serif; }
+    .btns { display: flex; gap: 12px; margin-top: 8px; }
+    .btn-save { background: #00d4ff; color: #0a0e1a; border: none; padding: 10px 28px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+    .btn-cancel { background: transparent; border: 1px solid #1e3a5f; color: #6b7db3; padding: 10px 28px; border-radius: 4px; font-size: 12px; letter-spacing: 1px; cursor: pointer; text-decoration: none; }
+    .btn-save:hover { background: #00b8d9; }
+    .btn-cancel:hover { border-color: #6b7db3; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="/" class="nav-logo">Social<span>_</span>Media</a>
+  </div>
+  <div class="page">
+    <div class="form-card">
+      <div class="form-title">create // nuevo post</div>
+      <% if (error) { %>
+      <div class="error">ERROR: <%= error %></div>
+      <% } %>
+      <form action="/posts/create" method="POST">
+        <div class="field">
+          <label>AUTOR</label>
+          <select name="userId" required>
+            <option value="" disabled selected>-- selecciona autor --</option>
+            <% users.forEach(user => { %>
+            <option value="<%= user._id %>"><%= user.name %> <%= user.lastName %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label>TÍTULO</label>
+          <input type="text" name="title" minlength="5" maxlength="30" required placeholder="entre 5 y 30 caracteres">
+        </div>
+        <div class="field">
+          <label>CONTENIDO</label>
+          <textarea name="content" minlength="10" required placeholder="mínimo 10 caracteres..."></textarea>
+        </div>
+        <div class="field">
+          <label>HASHTAGS</label>
+          <input type="text" name="hashtags" placeholder="nodejs, mongodb, express">
+          <div class="hint">// separar con comas</div>
+        </div>
+        <div class="field">
+          <label>URL DE IMAGEN</label>
+          <input type="text" name="imageUrl" placeholder="https://...">
+          <div class="hint">// opcional</div>
+        </div>
+        <div class="btns">
+          <button type="submit" class="btn-save">&gt; GUARDAR</button>
+          <a href="/posts" class="btn-cancel">CANCELAR</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
